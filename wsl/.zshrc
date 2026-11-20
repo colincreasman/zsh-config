@@ -20,6 +20,7 @@ function prompt_shell_context() {
 }
 typeset -g POWERLEVEL9K_LEFT_PROMPT_ELEMENTS=(shell_context ${POWERLEVEL9K_LEFT_PROMPT_ELEMENTS:#shell_context})
 p10k reload
+[[ -r "$HOME/.bash_aliases" ]] && source "$HOME/.bash_aliases"
 source "$ZSH_HOME/aliases.zsh"
 source "$ZSH_HOME/functions.zsh"
 source "$ZSH_HOME/git-dirlog.sh"
