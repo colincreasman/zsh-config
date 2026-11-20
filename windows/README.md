@@ -38,7 +38,10 @@ Flags: `-ShellOnly`, `-NoPackages`, `-NoModules`, `-NoTerminal`, `-NoExtras` (sk
 4. Writes a stub into `Documents\PowerShell\profile.ps1` that dot-sources `windows\profile.ps1`.
    Existing all-host and host-specific profiles are backed up to `*.bak-<timestamp>`.
    Put machine-specific helpers in `local.ps1` before installing; an old host profile
-   must not reload afterward and override the shared keys/aliases. Windows PowerShell 5.1 is left alone.
+   must not reload afterward and override the shared keys/aliases. For Windows PowerShell 5.1,
+   the installer writes a functions-only stub in `Documents\WindowsPowerShell\profile.ps1`
+   without changing the host-specific profile. If you already have an all-host profile there,
+   add the dot-source line printed by the installer instead.
 5. Seeds the untracked `local.ps1` from `local.ps1.example`.
 6. Drops PowerShell **chaf-dynamic** and **chaf-dynamic WSL** profiles into a JSON
    *fragment* (your `settings.json` is untouched). The WSL profile launches zsh in
@@ -64,6 +67,10 @@ Flags: `-ShellOnly`, `-NoPackages`, `-NoModules`, `-NoTerminal`, `-NoExtras` (sk
 | `local.ps1` | `zsh/local.zsh` | **Not tracked.** Machine-specific config, loaded last |
 
 The profile resolves its own location, so the repo can live anywhere.
+
+`psls <name>` lists Windows processes by case-insensitive, literal process-name
+substring. `pskill <name>` uses the same match and force-stops the results, excluding
+the current PowerShell process. Preview broad matches with `psls` first.
 
 ## What carries over, and what changed
 

@@ -24,6 +24,11 @@ Windows' clipboard is used by `pb`/`pbp`/`ghash` and Alt+C; `o` opens Windows
 files/URLs. These require WSL Windows interop and `pwsh.exe` on the inherited PATH.
 VS Code's Windows/WSL launcher supplies `code --wait`.
 
+`psls <text>` lists WSL processes by case-insensitive, literal command-line
+substring. `pskill <text>` uses the same match and force-stops the results,
+excluding the current zsh process. Preview broad matches with `psls` first.
+Use PowerShell's `psls`/`pskill` for native Windows processes.
+
 From Windows run `windows\install.ps1 -NoPackages -NoModules` to install matching
 Windows Terminal styling, then pick **chaf-dynamic WSL** from the tab menu.
 It launches `wsl.exe --cd ~ --exec zsh -l` in your default distro. Add

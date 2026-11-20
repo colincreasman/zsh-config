@@ -138,6 +138,20 @@ if ((Test-Path $hostProfile) -and -not (Select-String -Path $hostProfile -Simple
 }
 Set-Content -Path $hostProfile -Value "$Marker`n# Setup is loaded by profile.ps1; put overrides in windows\local.ps1." -Encoding UTF8
 
+# Keep legacy startup customizations and load only the shared functions there.
+$legacyProfile = Join-Path $docs 'WindowsPowerShell\profile.ps1'
+$legacyMarker = "$Marker (shared functions only)"
+$functionsPath = (Join-Path $Repo 'functions.ps1').Replace("'", "''")
+if ((Test-Path -LiteralPath $legacyProfile) -and
+    -not (Select-String -LiteralPath $legacyProfile -SimpleMatch $legacyMarker -Quiet)) {
+    Warn "Keeping existing $legacyProfile. To load the shared functions, add: . '$functionsPath'"
+}
+else {
+    New-Item -ItemType Directory -Force -Path (Split-Path $legacyProfile) | Out-Null
+    Set-Content -LiteralPath $legacyProfile -Value "$legacyMarker`n. '$functionsPath'" -Encoding UTF8
+    Ok $legacyProfile
+}
+
 # ------------------------------------------------------------------
 # 5. Machine-local overrides (gitignored)
 # ------------------------------------------------------------------

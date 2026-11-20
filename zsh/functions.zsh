@@ -98,20 +98,49 @@ function run(argv) {
 EOF
 }
 # ~~~~~~~~~~~~~~~~~~ Functions[PS] ~~~~~~~~~~~~~~~~~~~
+function _ps_matches() {
+    zmodload zsh/system || return
+    local snapshot scanner_pid pid args needle=${(L)1} shell_pid=$sysparams[pid]
+    # exec keeps the scanner PID so its own ps invocation can be excluded.
+    snapshot=$(print -r -- "$sysparams[pid]"; exec ps -ww -eo pid=,args=) || return
+    scanner_pid=${snapshot%%$'\n'*}
+    reply=()
+    while IFS=$' \t' read -r pid args; do
+        if [[ $pid != $$ && $pid != $shell_pid && $pid != $scanner_pid &&
+              ${(L)args} == *"$needle"* ]]; then
+            reply+=("$pid"$'\t'"$args")
+        fi
+    done <<< "${snapshot#*$'\n'}"
+}
+
 function psls() {
-    ps aux | grep -i $1 | grep -v grep
+    if (( $# != 1 )) || [[ -z ${1//[[:space:]]/} ]]; then
+        print -u2 'Usage: psls <command-line substring>'
+        return 2
+    fi
+    local -a reply
+    _ps_matches "$1" || return
+    (( $#reply )) && printf '%s\n' "${reply[@]}"
+    return 0
 }
 
 function pskill() {
-    cnt=$( psls $1 | wc -l)  # total count of processes found
-    echo -e "\nSearching for '$1' -- Found" $cnt "Running Processes .. "
-    psls $1
-    echo -e '\nTerminating' $cnt 'processes .. '
-    ps aux  |  grep -i $1 |  grep -v grep   | awk '{print $2}' | xargs kill -9
-    echo -e "Done!\n"
-    echo "Running search again:"
-    psls "$1"
-    echo -e "\n"
+    if (( $# != 1 )) || [[ -z ${1//[[:space:]]/} ]]; then
+        print -u2 'Usage: pskill <command-line substring>'
+        return 2
+    fi
+    local line
+    local -a reply pids
+    _ps_matches "$1" || return
+    if (( ! $#reply )); then
+        printf 'No processes match %s\n' "$1"
+        return 0
+    fi
+    printf '%s\n' "${reply[@]}"
+    for line in "${reply[@]}"; do
+        pids+=("${line%%$'\t'*}")
+    done
+    builtin kill -KILL -- "${pids[@]}"
 }
 
 function unsetproxies() {

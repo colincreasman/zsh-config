@@ -3,6 +3,34 @@ $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'profile.ps1')
 . (Join-Path $PSScriptRoot 'keybindings.ps1')
 
+& {
+    $currentName = (Get-Process -Id $PID).ProcessName
+    if ($PID -notin (psls $currentName.ToUpperInvariant()).Id) { throw 'Case-insensitive process lookup failed.' }
+    if (psls '*') { throw 'Process lookup expanded a wildcard.' }
+
+    function Get-Process {
+        [pscustomobject]@{ Id = $PID; ProcessName = 'ShellTest[1]' }
+        [pscustomobject]@{ Id = -1; ProcessName = 'ShellTest[1]' }
+        [pscustomobject]@{ Id = -2; ProcessName = 'ShellTest1' }
+    }
+    function Stop-Process {
+        param([Parameter(ValueFromPipeline)]$Process, [switch]$Force)
+        process {
+            if (-not $Force -or $Process.Id -ne -1) { throw 'pskill selected the wrong process.' }
+            throw 'Test stop failure'
+        }
+    }
+    pskill 'absent'
+    try {
+        pskill '[1]'
+        throw 'pskill suppressed a stop failure or did not select a match.'
+    }
+    catch {
+        if ($_.Exception.Message -ne 'Test stop failure') { throw }
+    }
+    Write-Output 'PASS: literal process names, no-match handling, self-exclusion and visible stop failures.'
+}
+
 # Prediction requires a real terminal; exercise the remaining setup when redirected.
 function Set-PSReadLineOption {
     $options = @{}

@@ -30,3 +30,37 @@ function _shell_parity_test() {
 }
 _shell_parity_test "$@" || { print -u2 'FAIL: WSL shell parity'; return 1; }
 unfunction _shell_parity_test
+
+function _process_helpers_test() {
+  emulate -L zsh
+  local name="-PsTest[$$] Sleep" result
+  (exec -a "$name" sleep 30) &
+  local child=$!
+  {
+    local attempt
+    for attempt in {1..20}; do
+      result=$(psls "${(L)name}") || return 1
+      [[ $result == "$child"$'\t'"$name 30" ]] && break
+      sleep 0.05
+    done
+    [[ $result == "$child"$'\t'"$name 30" ]] || return 1
+    [[ -z $(psls "$name absent") ]] || return 1
+    result=$(psls "ps -ww -eo pid=,args=") || return 1
+    [[ $result != *$'\t'"ps -ww -eo pid=,args="* ]] || return 1
+    pskill '  ' >/dev/null 2>&1
+    [[ $? == 2 ]] || return 1
+    pskill "$name absent" >/dev/null || return 1
+    pskill "$name" >/dev/null || return 1
+    wait "$child" 2>/dev/null
+    [[ $? == 137 ]] || return 1
+    child=
+  } always {
+    if [[ -n $child ]]; then
+      builtin kill "$child" 2>/dev/null
+      wait "$child" 2>/dev/null
+    fi
+  }
+  print 'PASS: literal process lookup and termination of a disposable process.'
+}
+_process_helpers_test || { print -u2 'FAIL: WSL process helpers'; return 1; }
+unfunction _process_helpers_test

@@ -33,21 +33,31 @@ function ghash {
 }
 
 # ~~~~~~~~~~~~~~~~~~ Functions[PS] ~~~~~~~~~~~~~~~~~~~
+function Find-ProcessByName {
+    param([string]$Name)
+    Get-Process | Where-Object {
+        $_.ProcessName.IndexOf($Name, [StringComparison]::OrdinalIgnoreCase) -ge 0
+    }
+}
+
 function psls {
-    param([Parameter(Mandatory, Position = 0)][string]$Name)
-    Get-Process | Where-Object { $_.ProcessName -like "*$Name*" } |
+    param([Parameter(Mandatory, Position = 0)]
+        [ValidateScript({ -not [string]::IsNullOrWhiteSpace($_) })][string]$Name)
+    Find-ProcessByName $Name |
         Select-Object Id, ProcessName, CPU, WS, StartTime
 }
 
 function pskill {
-    param([Parameter(Mandatory, Position = 0)][string]$Name)
-    $procs = @(Get-Process | Where-Object { $_.ProcessName -like "*$Name*" -and $_.Id -ne $PID })
-    Write-Host "`nSearching for '$Name' -- Found $($procs.Count) Running Processes .. "
+    param([Parameter(Mandatory, Position = 0)]
+        [ValidateScript({ -not [string]::IsNullOrWhiteSpace($_) })][string]$Name)
+    $procs = @(Find-ProcessByName $Name | Where-Object Id -ne $PID)
+    if (-not $procs.Count) {
+        Write-Host "No processes match '$Name'"
+        return
+    }
+    Write-Host "Terminating $($procs.Count) processes matching '$Name':"
     $procs | Format-Table Id, ProcessName -AutoSize
-    Write-Host "`nTerminating $($procs.Count) processes .. "
-    $procs | Stop-Process -Force -ErrorAction SilentlyContinue
-    Write-Host "Done!`n`nRunning search again:"
-    psls $Name
+    $procs | Stop-Process -Force
 }
 
 function unsetproxies {
