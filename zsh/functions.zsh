@@ -248,37 +248,6 @@ function _hs_hist_browse() {
 function _hs_hist_up()   { _hs_hist_browse up }
 function _hs_hist_down() { _hs_hist_browse down }
 
-# ^R: fzf over history, but the pick comes back as a ghost suggestion instead
-# of being inserted -- commit it with ^Space / opt+Space, or edit around it.
-function _hs_fzf_history() {
-    emulate -L zsh
-    setopt localoptions extendedglob pipefail no_aliases 2>/dev/null
-
-    local query=$BUFFER selected cmd
-    selected=$(
-        fc -rl 1 |
-            awk '{ cmd=$0; sub(/^[ \t]*[0-9]+\**[ \t]+/, "", cmd); if (!seen[cmd]++) print $0 }' |
-            FZF_DEFAULT_OPTS="--height ${FZF_TMUX_HEIGHT:-60%} --layout=reverse --nth=2.. --tiebreak=index ${FZF_DEFAULT_OPTS} ${FZF_CTRL_R_OPTS} --query=${(qqq)query} +m" \
-                fzf
-    )
-
-    if [[ -n $selected ]]; then
-        cmd=${${selected##[[:space:]]#}##[0-9]##[*]#[[:space:]]#}
-        _hs_highlight_reset
-        if [[ -n $query && ${(L)cmd} == ${(L)query}* ]]; then
-            BUFFER=$query
-            POSTDISPLAY=${cmd:$#query}
-        else
-            BUFFER=''
-            POSTDISPLAY=$cmd
-        fi
-        CURSOR=$#BUFFER
-        _hs_highlight_apply
-    fi
-
-    zle reset-prompt
-}
-
 # opt+c: copy the selection, or with nothing selected, everything from the cursor
 # to the end of the line, ghost suggestion included (so `la ` + a suggested path
 # copies just the path). Leading underscore keeps zsh-autosuggestions from
@@ -394,13 +363,12 @@ function setkeybindings() {
 
     zle -N _hs-hist-up _hs_hist_up
     zle -N _hs-hist-down _hs_hist_down
-    zle -N _hs-fzf-history _hs_fzf_history
 
     bindkey '^[[A' _hs-hist-up      # up
     bindkey '^[[B' _hs-hist-down    # down
     bindkey '^[OA' _hs-hist-up      # up   (application cursor mode)
     bindkey '^[OB' _hs-hist-down    # down (application cursor mode)
-    bindkey '^R' _hs-fzf-history
+    bindkey '^R' fzf-history-widget
     bindkey "^ " autosuggest-accept          # ctrl+space  -> accept whole ghost
     bindkey "^[ " forward-word               # opt+space   -> accept one word
 

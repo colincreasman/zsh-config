@@ -92,7 +92,7 @@ Set by `setkeybindings` in `zsh/functions.zsh`:
 | Keys | Action |
 | --- | --- |
 | `Up` / `Down` | Browse history as dim ghost text, filtered by what's typed — the real buffer is never touched |
-| `Ctrl+R` | fzf over history; the pick returns as a ghost suggestion |
+| `Ctrl+R` | Search history with fzf; the pick is inserted for editing or running with Enter |
 | `Ctrl+Space` | Accept the whole suggestion |
 | `Opt+Space` | Accept one word |
 | `Ctrl+X` | Expand the alias under the cursor |
