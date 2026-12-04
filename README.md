@@ -97,6 +97,13 @@ Set by `setkeybindings` in `zsh/functions.zsh`:
 | `Opt+Space` | Accept one word |
 | `Ctrl+X` | Expand the alias under the cursor |
 | `Opt+-` | Redo |
+| `Shift+Left/Right` | Extend or shrink the command-line selection by character |
+| `Opt+Shift+Left/Right` | Extend or shrink the command-line selection by word |
+| `Opt+C` | Copy the shell selection, or the text from the cursor onward if nothing is selected |
+
+Use `Opt+C` for these shell selections, then `Cmd+V` to paste. `Cmd+C` copies
+Terminal's native mouse selection, not the highlighted region managed by zsh.
+Typing or pasting replaces the shell selection.
 
 `setkeybindings classic` restores plain fzf-history behavior live, no reload needed.
 

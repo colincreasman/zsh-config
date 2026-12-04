@@ -276,6 +276,9 @@ function _copy_selection() {
 typeset -gA _SELECT_MOVES=(
     $'\e[1;2D'  .backward-char       $'\e[1;2C'  .forward-char
     $'\e[1;4D'  .backward-word       $'\e[1;4C'  .emacs-forward-word
+    # Terminal's Option-as-Meta prefixes its unmapped Shift+Arrow with Escape.
+    $'\e\e[D'   .backward-word       $'\e\e[C'   .emacs-forward-word
+    $'\e\eOD'   .backward-word       $'\e\eOC'   .emacs-forward-word
     $'\e[1;10D' .beginning-of-line   $'\e[1;10C' .end-of-line
 )
 
