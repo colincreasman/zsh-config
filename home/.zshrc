@@ -127,4 +127,9 @@ export PATH="/opt/homebrew/opt/node@22/bin:$PATH"
 
 # ~~~~~~~~~~~~~~~~~~ gcloud cli ~~~~~~~~~~~~~~~~~~~
 export PATH=/opt/homebrew/share/google-cloud-sdk/bin:"$PATH"
-source /opt/homebrew/share/google-cloud-sdk/completion.zsh.inc
+if [[ -d $HOMEBREW_PREFIX/share/google-cloud-sdk/bin ]]; then
+  path=("$HOMEBREW_PREFIX/share/google-cloud-sdk/bin" $path)
+fi
+if [[ -r $HOMEBREW_PREFIX/share/google-cloud-sdk/completion.zsh.inc ]]; then
+  source "$HOMEBREW_PREFIX/share/google-cloud-sdk/completion.zsh.inc"
+fi
