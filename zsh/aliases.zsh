@@ -59,13 +59,13 @@ alias _eza='\
 ' # Base eza command with preferred options
 
 alias ls='_eza' # Default ls uses grid
-alias la='ls -1Alh --bytes' # Long listing with header and total size
+alias la='ls -1Alh --bytes --git-repos-no-status' # Long listing with header and total size
 
-alias ll='la --total-size --sort=size' # Long listing sorted by size (warning SLOW)
+alias ll='la --total-size --sort=name' # Long listing sorted by size (warning SLOW)
 alias lr='la --recurse --tree' # Long listing with tree view (warning SLOW)
 alias llr='ll --recurse --tree --sort=size' # Long listing sorted by size with tree view (warning VERY SLOW)
 
-alias lt='la --modified --created --accessed'  # la with all time columns
+alias lt='la --modified --created --accessed --sort=size'  # la with all time columns
 alias lta='lt --sort=accessed' # la sorted by accessed
 alias ltc='lt  --sort=created' # la sorted by created
 alias ltm='lt  --sort=modified' # la sorted by modified
