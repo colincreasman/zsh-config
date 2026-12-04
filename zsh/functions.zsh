@@ -403,8 +403,12 @@ function setkeybindings() {
     bindkey '^R' _hs-fzf-history
     bindkey "^ " autosuggest-accept          # ctrl+space  -> accept whole ghost
     bindkey "^[ " forward-word               # opt+space   -> accept one word
-                                             # (zsh-autosuggestions treats forward-word
-                                             #  as a partial-accept widget)
+
+    # rebinds 'kill [line/buffer]' defaults to avoid misfires during normal typing
+    bindkey "^U" backward-char
+    bindkey "^K" backward-word
+
+
 }
 
 # ~~~~~~~~~~~~~~~~~~ Python ~~~~~~~~~~~~~~~~~~~
