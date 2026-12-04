@@ -87,7 +87,10 @@ alias gaa='ga --all "$(git rev-parse --show-toplevel)"' # Add everything possibl
 alias grm='git restore --staged --worktree --no-overlay' # Discard staged/unstaged changes to tracked paths (use with caution; untracked files are left alone)
 # Remove EVERYTHING outputted by `git status` to get into a clean state (use with caution), repo-wide from any subdir:
 # staged/unstaged changes, conflicts, untracked files/dirs/nested repos, and dirty submodules. Ignored files and stashes are kept.
+# Snapshots the dirty state to ~/.cache/gcls/ first, so the recurring cause can be diagnosed later.
 alias gcls='\
+    { mkdir -p ~/.cache/gcls && _f=~/.cache/gcls/$(basename "$(git rev-parse --show-toplevel)")-$(date +%Y%m%d-%H%M%S).txt && \
+      { git status --branch --porcelain=2 -uall; echo "--- submodules"; git submodule status --recursive; echo "--- worktree"; git rev-parse --show-toplevel; ps -o command= -ax | grep -E "[g]it (checkout|switch|rebase|merge|pull|reset)"; } > "$_f" 2>&1; echo "gcls: snapshot -> $_f"; } ; \
     git reset --hard --no-recurse-submodules && \
     git clean -ffd :/ && \
     git submodule --quiet update --checkout --force --recursive && \
