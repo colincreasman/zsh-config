@@ -111,8 +111,8 @@ From the Terminal profile:
 
 | Keys | Action |
 | --- | --- |
-| `Ctrl+Up/Down` | Page up/down |
-| `Ctrl+Shift+Up/Down` | Page up/down |
+| `Ctrl+Up/Down` | Send Page Up/Down to terminal applications (e.g. scroll the Copilot CLI timeline) |
+| `Ctrl+Shift+Up/Down` | Page up/down in Terminal scrollback |
 | `Ctrl+Opt+Cmd+Up/Down` | Line up/down |
 | `Ctrl+Shift+Opt+Up/Down` | Line up/down |
 | `Ctrl+Shift+Opt+Cmd+Up/Down` | Top / bottom of scrollback |
