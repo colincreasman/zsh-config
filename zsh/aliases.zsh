@@ -82,7 +82,7 @@ alias gfrs='git pack-refs --all --prune; git fetch origin 2>&1 | grep -oE "refs/
 alias grev='git rev-parse HEAD | pbcopy' # Get short hash of current commit
 
 alias ga='git add'
-alias gaa='ga --all "$(git rev-parse --show-toplevel)"' # Add everything possible
+alias gaa='ga --all :/' # Add everything possible
 
 alias grm='git restore --staged --worktree --no-overlay' # Discard staged/unstaged changes to tracked paths (use with caution; untracked files are left alone)
 # Remove EVERYTHING outputted by `git status` to get into a clean state (use with caution), repo-wide from any subdir:
