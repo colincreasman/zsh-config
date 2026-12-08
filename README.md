@@ -63,6 +63,7 @@ can't block your first shell on an interactive prompt.
 | `zsh/functions.zsh` | Functions and ZLE widgets — ghost-text history, `pyinit`, `fzfinit`, `setkeybindings` |
 | `zsh/local.zsh` | **Not tracked.** Machine-specific config, sourced last |
 | `terminal/` | Exported Terminal.app profile |
+| `mac/` | Exported Shortcuts — double-click a `.shortcut` to import it |
 | `plugins/` | **Not tracked.** Cloned by `install.sh` |
 | `Brewfile` | Curated package list |
 | `install.sh` / `capture.sh` | Apply the repo to a Mac / pull live state back into the repo |
@@ -124,6 +125,14 @@ Keyboard > Keyboard Shortcuts > Mission Control**.
 `install.sh` re-syncs `keyMapBoundKeys` from `terminal/chaf-dynamic.terminal`
 into the live profile on every run. Terminal.app rewrites its own settings on
 quit, so if the bindings ever revert, re-run `./install.sh --no-brew --no-extras`.
+
+## Shortcuts
+
+`mac/Screenshot + Text to Clipboard.shortcut`: drag-select part of the screen, and
+the image goes to the clipboard, then any text recognized in it (two clipboard
+history entries). Double-click it to import, then bind a key to
+`shortcuts run 'Screenshot + Text to Clipboard'` — mine is `Opt+Shift+S`, through
+a Karabiner-Elements rule.
 
 ## Handy aliases
 
