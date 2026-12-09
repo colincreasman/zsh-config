@@ -144,6 +144,7 @@ app sees them. The rules live in [`mac/karabiner/karabiner.json`](mac/karabiner/
 | `⌘Q` | Everywhere | **quits only on a double-tap** (second press within 0.5 s) — a single press does nothing |
 | `⌘H` / `⌘M` | Everywhere | **do nothing** — no more accidental hide/minimize (the app and Window menus still work) |
 | `⌥⇧S` | Everywhere | runs the **Screenshot + Text to Clipboard** shortcut (see [Shortcuts](#shortcuts)) |
+| `⌘⇧S` | Windows App | goes to the remote PC as **`Win+Shift+S`** (Windows Snipping Tool) instead of taking a Mac screenshot; every other app keeps the macOS screenshot. Karabiner re-sends it with the `fn` flag, which macOS's ⌘⇧S hotkey ignores and Windows drops |
 | `🌐 Globe` (`fn`) | All keyboards | acts as **Control** |
 | `Caps Lock` | All keyboards | acts as **Escape** |
 | `F1`–`F12` | Non-Apple keyboards | *(rule saved but switched off)* when on, they stay real F-keys instead of brightness/volume keys |

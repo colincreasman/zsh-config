@@ -294,6 +294,7 @@ Karabiner remaps (mac/karabiner/karabiner.json):
   Everywhere: double-tap Cmd+Q     -> quit (a single press does nothing)
   Everywhere: Cmd+H / Cmd+M        -> nothing (no accidental hide/minimize)
   Everywhere: Option+Shift+S       -> screenshot a selection, then copy its text
+  Windows App: Cmd+Shift+S         -> Win+Shift+S on the remote PC (Mac screenshot elsewhere)
   All keyboards: Globe (fn)        -> Control
   All keyboards: Caps Lock         -> Escape
   Non-Apple keyboards: F1-F12 stay F-keys (rule saved but switched off)
