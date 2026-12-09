@@ -293,6 +293,7 @@ Karabiner remaps (mac/karabiner/karabiner.json):
   Terminal: Option+Z               -> suspend the running job (the old Ctrl+Z)
   Everywhere: double-tap Cmd+Q     -> quit (a single press does nothing)
   Everywhere: Cmd+H / Cmd+M        -> nothing (no accidental hide/minimize)
+  Everywhere: Option+Shift+S       -> screenshot a selection, then copy its text
   All keyboards: Globe (fn)        -> Control
   All keyboards: Caps Lock         -> Escape
   Non-Apple keyboards: F1-F12 stay F-keys (rule saved but switched off)
