@@ -31,9 +31,10 @@ the symlink, so no paths need editing.
 4. Symlinks every file in `home/` into `$HOME`. Existing real files are moved to
    `<file>.bak-<timestamp>` first — nothing is ever deleted.
 5. Imports `terminal/chaf-dynamic.terminal` and makes it the default profile.
-6. Best-effort extras: a baseline pyenv Python, rustup, the ipython `custom`
+6. Links `~/.config/karabiner` to `mac/karabiner/` (Karabiner-Elements remaps).
+7. Best-effort extras: a baseline pyenv Python, rustup, the ipython `custom`
    profile used by the `ipy` alias.
-7. **Verifies every runtime dependency** and prints a pass/fail list, so you find
+8. **Verifies every runtime dependency** and prints a pass/fail list, so you find
    out immediately instead of via a broken prompt.
 
 It is idempotent — re-run it any time to pick up changes or update plugins.
@@ -64,6 +65,7 @@ can't block your first shell on an interactive prompt.
 | `zsh/local.zsh` | **Not tracked.** Machine-specific config, sourced last |
 | `terminal/` | Exported Terminal.app profile |
 | `mac/` | Exported Shortcuts — double-click a `.shortcut` to import it |
+| `mac/karabiner/` | Karabiner-Elements config; `~/.config/karabiner` is a symlink to it |
 | `plugins/` | **Not tracked.** Cloned by `install.sh` |
 | `Brewfile` | Curated package list |
 | `install.sh` / `capture.sh` | Apply the repo to a Mac / pull live state back into the repo |
@@ -125,6 +127,45 @@ Keyboard > Keyboard Shortcuts > Mission Control**.
 `install.sh` re-syncs `keyMapBoundKeys` from `terminal/chaf-dynamic.terminal`
 into the live profile on every run. Terminal.app rewrites its own settings on
 quit, so if the bindings ever revert, re-run `./install.sh --no-brew --no-extras`.
+
+## Keyboard remaps (Karabiner-Elements)
+
+I bounce between Windows and Mac, so a few Mac shortcuts kept biting me. Terminal.app
+and macOS can't remap these on their own (a terminal suspends a job off a single
+control byte, and ⌘Q is wired into every app), so
+[Karabiner-Elements](https://karabiner-elements.pqrs.org) rewrites the keys before any
+app sees them. The rules live in [`mac/karabiner/karabiner.json`](mac/karabiner/karabiner.json):
+
+| Keys | Where | What it does now |
+|------|-------|------------------|
+| `Ctrl+Z` | Terminal | **undo** at the zsh prompt (sends `Ctrl+-`, zsh's built-in undo) — no more accidental suspends |
+| `Ctrl+Shift+Z` | Terminal | **redo** (sends `Option+-`, bound to `redo` in `functions.zsh`) |
+| `Option+Z` | Terminal | **suspend** the running job, i.e. the old `Ctrl+Z` (`fg` brings it back) |
+| `⌘Q` | Everywhere | **quits only on a double-tap** (second press within 0.5 s) — a single press does nothing |
+| `⌘H` / `⌘M` | Everywhere | **do nothing** — no more accidental hide/minimize (the app and Window menus still work) |
+| `🌐 Globe` (`fn`) | All keyboards | acts as **Control** |
+| `Caps Lock` | All keyboards | acts as **Escape** |
+| `F1`–`F12` | Non-Apple keyboards | *(rule saved but switched off)* when on, they stay real F-keys instead of brightness/volume keys |
+
+The Terminal rules rely on the `chaf-dynamic` profile's **Use Option as Meta key**
+setting, which is already saved in the profile. The config also pins Karabiner's virtual
+keyboard type to ANSI (U.S. layout), so it doesn't ask you to pick one on first launch.
+
+**macOS's Modifier Keys setting does nothing while Karabiner runs.** Karabiner takes
+over every keyboard, so **System Settings → Keyboard → Keyboard Shortcuts → Modifier
+Keys** no longer reaches them. The Globe → Control and Caps Lock → Escape remaps are
+Karabiner *simple modifications* (Simple Modifications tab, "For all devices") —
+change them there, not in System Settings.
+
+**One-time approval on a new Mac** (macOS won't let a script do this):
+`install.sh` opens Karabiner-Elements; follow its prompts. In **System Settings →
+General → Login Items & Extensions**, allow Karabiner's background items and turn on its
+driver extension. In **Privacy & Security → Input Monitoring** (and **Accessibility** if
+it asks), turn on **Karabiner-Core-Service**.
+
+**Changing a rule:** edit it in Karabiner's settings window (Complex Modifications) or
+in `mac/karabiner/karabiner.json` directly — Karabiner reloads it automatically either
+way, and the change shows up in `git status`.
 
 ## Shortcuts
 

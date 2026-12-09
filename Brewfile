@@ -44,6 +44,7 @@ cask "android-commandlinetools"  # ANDROID_HOME in .zshrc
 cask "betterdisplay"
 cask "copilot-cli"
 cask "docker-desktop"
+cask "karabiner-elements"        # keyboard remaps (config in mac/karabiner/)
 cask "kicad"                     # Fortemis keyboard PCBs
 cask "libreoffice"               # portfolio's render_resume.py (DOCX -> PDF)
 cask "linearmouse"               # mouse/trackpad tuning for the toucan2 trackpad

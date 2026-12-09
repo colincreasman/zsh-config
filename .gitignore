@@ -12,6 +12,9 @@ Brewfile.generated
 # Backups made by install.sh
 *.bak-*
 
+# Karabiner-Elements writes these into its (symlinked) config dir
+mac/karabiner/automatic_backups/
+
 # Personal/local files not for version control
 CLAUDE.md
 

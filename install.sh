@@ -183,7 +183,29 @@ else
 fi
 
 # ------------------------------------------------------------------
-# 5. Optional extras (never fatal)
+# 5. Karabiner-Elements keyboard remaps
+# ------------------------------------------------------------------
+# Link the whole directory: Karabiner stops noticing edits when karabiner.json
+# itself is the symlink.
+info "Linking Karabiner-Elements config..."
+link "$REPO/mac/karabiner" "$HOME/.config/karabiner"
+if [[ -d "/Applications/Karabiner-Elements.app" ]]; then
+  # Restart the config watcher so it follows the symlink (the label differs by version).
+  launchctl kickstart -k "gui/$(id -u)/org.pqrs.service.agent.Karabiner-Console-User-Server" >/dev/null 2>&1 ||
+    launchctl kickstart -k "gui/$(id -u)/org.pqrs.service.agent.karabiner_console_user_server" >/dev/null 2>&1 ||
+    true
+  sysext="$(systemextensionsctl list 2>/dev/null || true)"
+  if ! grep -q "Karabiner-DriverKit-VirtualHIDDevice.*\[activated enabled\]" <<<"$sysext"; then
+    warn "Karabiner-Elements needs a one-time approval - see 'Next steps' below."
+    open -a "Karabiner-Elements"
+  fi
+  ok "Karabiner-Elements config linked."
+else
+  warn "Karabiner-Elements isn't installed (it's in the Brewfile); its config is linked for when it is."
+fi
+
+# ------------------------------------------------------------------
+# 6. Optional extras (never fatal)
 # ------------------------------------------------------------------
 if [[ $DO_EXTRAS == 1 ]]; then
   if command -v pyenv >/dev/null 2>&1 && [[ -z "$(pyenv versions --bare 2>/dev/null)" ]]; then
@@ -203,7 +225,7 @@ else
 fi
 
 # ------------------------------------------------------------------
-# 6. Verify everything the config depends on at runtime
+# 7. Verify everything the config depends on at runtime
 # ------------------------------------------------------------------
 info "Verifying setup..."
 FAILED=0
@@ -235,6 +257,7 @@ check "fzf-tab"                   exists "$REPO/plugins/fzf-tab/fzf-tab.zsh"
 check "gitstatusd (p10k vcs)"     bash -c 'ls "$HOME"/.cache/gitstatus/gitstatusd-* >/dev/null 2>&1'
 check "~/.zshrc -> repo"          linked "$HOME/.zshrc"
 check "~/.p10k.zsh -> repo"       linked "$HOME/.p10k.zsh"
+check "~/.config/karabiner -> repo" linked "$HOME/.config/karabiner"
 
 # p10k is configured with POWERLEVEL9K_MODE=nerdfont-v3, and the Terminal
 # profile asks for JetBrainsMonoNLNFM-Light by PostScript name. Without a Nerd
@@ -253,12 +276,26 @@ ok "All done!"
 cat <<'NEXT'
 
 Next steps:
-  1. Fully QUIT Terminal.app (Cmd+Q) and reopen it. This applies the imported
-     profile, the JetBrains Mono Nerd Font, and the scroll key bindings.
+  1. Fully QUIT Terminal.app (Cmd+Q, pressed twice once Karabiner is running)
+     and reopen it. This applies the imported profile, the JetBrains Mono Nerd
+     Font, and the scroll key bindings.
   2. Powerlevel10k loads automatically. If prompt icons look wrong, confirm the
      profile's font is a Nerd Font (Terminal > Settings > Profiles > Text).
   3. Put anything machine-specific (work paths, proxies) in zsh/local.zsh --
      it is gitignored and sourced last.
+  4. Karabiner-Elements (first install only): follow its window's prompts. In
+     System Settings > General > Login Items & Extensions, allow its background
+     items and turn on its driver extension; in Privacy & Security > Input
+     Monitoring (and Accessibility, if asked), turn on Karabiner-Core-Service.
+
+Karabiner remaps (mac/karabiner/karabiner.json):
+  Terminal: Ctrl+Z / Ctrl+Shift+Z  -> undo / redo at the prompt
+  Terminal: Option+Z               -> suspend the running job (the old Ctrl+Z)
+  Everywhere: double-tap Cmd+Q     -> quit (a single press does nothing)
+  Everywhere: Cmd+H / Cmd+M        -> nothing (no accidental hide/minimize)
+  All keyboards: Globe (fn)        -> Control
+  All keyboards: Caps Lock         -> Escape
+  Non-Apple keyboards: F1-F12 stay F-keys (rule saved but switched off)
 
 Terminal scroll key bindings (from the profile):
   Ctrl+Up/Down                 -> page up/down
