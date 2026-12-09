@@ -142,6 +142,7 @@ app sees them. The rules live in [`mac/karabiner/karabiner.json`](mac/karabiner/
 | `Ctrl+Shift+Z` | Terminal | **redo** (sends `Option+-`, bound to `redo` in `functions.zsh`) |
 | `Option+Z` | Terminal | **suspend** the running job, i.e. the old `Ctrl+Z` (`fg` brings it back) |
 | `Ctrl+H/W/U/K/S`, `⌘S` | Terminal | **do nothing** — Copilot CLI's delete-char/word/line keys can't fire on a home-row-mod misfire (Backspace still works; the zsh `Ctrl+U`/`Ctrl+K` cursor moves go too) |
+| `Ctrl+C` | Terminal | **interrupts only on a double-tap** (second press within 0.5 s) — a single fat-fingered press does nothing |
 | `⌘Q` | Everywhere | **quits only on a double-tap** (second press within 0.5 s) — a single press does nothing |
 | `⌘H` / `⌘M` | Everywhere | **do nothing** — no more accidental hide/minimize (the app and Window menus still work) |
 | `⌥⇧S` | Everywhere | runs the **Screenshot + Text to Clipboard** shortcut (see [Shortcuts](#shortcuts)) |

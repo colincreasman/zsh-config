@@ -293,6 +293,7 @@ Karabiner remaps (mac/karabiner/karabiner.json):
   Terminal: Ctrl+Z / Ctrl+Shift+Z  -> undo / redo at the prompt
   Terminal: Option+Z               -> suspend the running job (the old Ctrl+Z)
   Terminal: Ctrl+H/W/U/K/S, Cmd+S  -> nothing (no accidental deletes in Copilot CLI)
+  Terminal: Ctrl+C                 -> sent only on a double-tap within 0.5s
   Everywhere: double-tap Cmd+Q     -> quit (a single press does nothing)
   Everywhere: Cmd+H / Cmd+M        -> nothing (no accidental hide/minimize)
   Everywhere: Option+Shift+S       -> screenshot a selection, then copy its text
