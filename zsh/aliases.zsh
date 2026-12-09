@@ -85,13 +85,6 @@ alias ga='git add'
 alias gaa='ga --all :/' # Add everything possible
 
 alias grm='git restore --staged --worktree --no-overlay' # Discard staged/unstaged changes to tracked paths (use with caution; untracked files are left alone)
-# Delete untracked, non-ignored files repo-wide without resetting tracked work.
-unalias gcls 2>/dev/null
-gcls() {
-    git rev-parse --show-toplevel >/dev/null || return 1
-    git status --short --branch || return 1
-    git clean -fd -- :/
-}
 
 # ~~~~~~~~~~~~~~~~~~ Aliases[Git][Commit]~~~~~~~~~~~~~~~~~~~
 alias gcM='git commit --no-verify'

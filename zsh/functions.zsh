@@ -1,12 +1,12 @@
 # ~~~~~~~~~~~~~~~~~~ Functions[Output Capture] ~~~~~~~~~~~~~~~~~~~
 # Capture last command output without re-running
 # Usage: run a command normally, then call `cpout` to copy its output
-# function cpout() {
-#     # Use fc to get last command and execute it with tee to capture output
-#     # This does require running it, but only once when explicitly called
-#     local cmd=$(fc -ln -1)
-#     eval "$cmd" 2>&1 | tee >(pbcopy)
-# }
+function cpout() {
+    # Use fc to get last command and execute it with tee to capture output
+    # This does require running it, but only once when explicitly called
+    local cmd=$(fc -ln -1)
+    eval "$cmd" 2>&1 | tee >(pbcopy)
+}
 
 # ~~~~~~~~~~~~~~~~~~ Functions[Git ] ~~~~~~~~~~~~~~~~~~~
 function grbours() {
@@ -30,6 +30,14 @@ function grsog() {
     [[ -z $MAIN ]] && export MAIN="$(git remote show origin | grep 'HEAD branch' | awk '{print $NF}')"
     git reset --hard origin/$MAIN
 }
+
+# Delete untracked, non-ignored files repo-wide without resetting tracked work.
+function gcls() {
+    git rev-parse --show-toplevel >/dev/null || return 1
+    git status --short --branch || return 1
+    git clean -fd -- :/
+}
+
 # Print the 8-char short form of a commit hash and copy it to the clipboard.
 # Accepts a full/partial hex hash, or any ref when run inside a git repo.
 function ghash() {
