@@ -191,7 +191,8 @@ info "Linking Karabiner-Elements config..."
 link "$REPO/mac/karabiner" "$HOME/.config/karabiner"
 if [[ -d "/Applications/Karabiner-Elements.app" ]]; then
   # Restart the config watcher so it follows the symlink (the label differs by version).
-  launchctl kickstart -k "gui/$(id -u)/org.pqrs.service.agent.Karabiner-Console-User-Server" >/dev/null 2>&1 ||
+  launchctl kickstart -k "gui/$(id -u)/org.pqrs.service.agent.Karabiner-Console-User-Server-v3" >/dev/null 2>&1 ||
+    launchctl kickstart -k "gui/$(id -u)/org.pqrs.service.agent.Karabiner-Console-User-Server" >/dev/null 2>&1 ||
     launchctl kickstart -k "gui/$(id -u)/org.pqrs.service.agent.karabiner_console_user_server" >/dev/null 2>&1 ||
     true
   sysext="$(systemextensionsctl list 2>/dev/null || true)"
