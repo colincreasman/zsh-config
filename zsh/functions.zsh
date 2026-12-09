@@ -319,6 +319,29 @@ function _select_exit() {
     esac
 }
 
+# opt+. / opt+shift+. step older / newer through previous commands' last args,
+# switchable mid-cycle (zsh's own insert-last-word can't reverse direction).
+typeset -gi _ilw_n _ilw_pos
+function _insert_last_word_step() {
+    local -a events=(${(Onk)history}) words
+    local n
+    if [[ $LASTWIDGET == _insert-last-word-(back|fwd) ]]; then
+        n=$(( _ilw_n + $1 ))
+        (( n < 1 || n > $#events )) && return
+    else
+        (( $1 < 0 )) && return
+        n=1 _ilw_pos=$CURSOR
+    fi
+    words=(${(z)history[$events[n]]})
+    while (( $#words > 1 )) && [[ $words[-1] == (\;|\&|\&\&|\|\||\|) ]]; do
+        words[-1]=()
+    done
+    _ilw_n=$n
+    LBUFFER="${LBUFFER[1,_ilw_pos]}${words[-1]}"
+}
+function _insert_last_word_back() { _insert_last_word_step 1 }
+function _insert_last_word_fwd() { _insert_last_word_step -1 }
+
 function setkeybindings() {
     bindkey -r "^X" && bindkey "^X" _expand_alias
     bindkey -r "^[-" && bindkey "^[-" redo # opt+_ for undo
@@ -358,6 +381,11 @@ function setkeybindings() {
         bindkey -M shift-select "$seq" _select-exit
     done
     bindkey -M shift-select '^[c' _copy-selection
+
+    zle -N _insert-last-word-back _insert_last_word_back
+    zle -N _insert-last-word-fwd _insert_last_word_fwd
+    bindkey '^[.' _insert-last-word-back   # opt+.
+    bindkey '^[>' _insert-last-word-fwd    # opt+shift+.
 
     # `setkeybindings classic` restores the pre-ghost-history bindings live,
     # no reload required. `setkeybindings` (or `setkeybindings ghost`) = new behavior.
