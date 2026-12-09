@@ -1,4 +1,4 @@
-# zsh-config
+# cc-os-setup
 
 My complete macOS shell setup: zsh + [Powerlevel10k](https://github.com/romkatv/powerlevel10k),
 fzf-driven completion and history, an `eza`-based `ls`, and the `chaf-dynamic`
@@ -11,8 +11,8 @@ Terminal.app profile.
 ## Fresh Mac, from zero
 
 ```sh
-git clone https://github.com/colincreasman/zsh.git ~/Personal/Repos/zsh-config
-cd ~/Personal/Repos/zsh-config && ./install.sh
+git clone https://github.com/colincreasman/cc-os-setup.git ~/Personal/Repos/cc-os-setup
+cd ~/Personal/Repos/cc-os-setup && ./install.sh
 ```
 
 Then **quit Terminal.app entirely (⌘Q) and reopen it.** That's it.

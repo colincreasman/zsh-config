@@ -1,4 +1,4 @@
-# ~/.bashrc - symlinked from zsh-config/home/.bashrc by install.sh.
+# ~/.bashrc - symlinked from cc-os-setup/home/.bashrc by install.sh.
 
 # glog-dir (zsh/git-dirlog.sh) is shared with the zsh config. Find the repo
 # through this file's symlink so it keeps working wherever the repo lives.

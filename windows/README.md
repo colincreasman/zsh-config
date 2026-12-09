@@ -21,8 +21,8 @@ For WSL, also follow [`../wsl/README.md`](../wsl/README.md).
 ## Fresh Windows PC, from zero
 
 ```powershell
-git clone https://github.com/colincreasman/zsh.git $HOME\Personal\Repos\zsh-config
-cd $HOME\Personal\Repos\zsh-config\windows; .\install.ps1
+git clone https://github.com/colincreasman/cc-os-setup.git $HOME\Personal\Repos\cc-os-setup
+cd $HOME\Personal\Repos\cc-os-setup\windows; .\install.ps1
 ```
 
 Then open Windows Terminal, pick the **chaf-dynamic** profile as default, and restart it.

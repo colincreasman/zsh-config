@@ -5,11 +5,11 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
 fi
 
 # ~~~~~~~~~~~~~~~~~~ Locate this repo ~~~~~~~~~~~~~~~~~~~
-# ~/.zshrc is a symlink into the zsh-config checkout; :A resolves it, so the
+# ~/.zshrc is a symlink into the cc-os-setup checkout; :A resolves it, so the
 # repo can live anywhere without editing a single path below.
 ZSH_CONFIG=${${(%):-%N}:A:h:h}
 if [[ ! -d $ZSH_CONFIG/zsh ]]; then
-  for ZSH_CONFIG in $HOME/Personal/Repos/zsh-config $HOME/zsh-config; do
+  for ZSH_CONFIG in $HOME/Personal/Repos/cc-os-setup $HOME/Personal/Repos/zsh-config $HOME/zsh-config; do
     [[ -d $ZSH_CONFIG/zsh ]] && break
   done
 fi

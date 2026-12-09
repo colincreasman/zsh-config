@@ -39,8 +39,8 @@ profile. Read `windows/README.md` first: it has the layout and the Mac -> Window
 
 ```powershell
 winget install Git.Git          # if git is missing; reopen the terminal
-git clone https://github.com/colincreasman/zsh.git $HOME\Personal\Repos\zsh-config
-cd $HOME\Personal\Repos\zsh-config
+git clone https://github.com/colincreasman/cc-os-setup.git $HOME\Personal\Repos\cc-os-setup
+cd $HOME\Personal\Repos\cc-os-setup
 powershell -ExecutionPolicy Bypass -File .\windows\install.ps1
 ```
 
@@ -49,7 +49,7 @@ new session, so the first run's verify list may show false "missing".
 
 ## Rules for this repo and user
 
-- Remote `origin` is `git@github.com:colincreasman/zsh.git`, branch `main`. History uses the
+- Remote `origin` is `git@github.com:colincreasman/cc-os-setup.git`, branch `main`. History uses the
   email `ccreasma@ford.com`; don't change git identity or config.
 - Commit only when asked. One-line subjects, 10-59 chars, imperative, sentence case, backticks
   around code identifiers, no trailing period, no body, no AI attribution trailers.
